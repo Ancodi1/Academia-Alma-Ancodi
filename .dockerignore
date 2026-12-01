@@ -23,3 +23,6 @@ backups
 *.md
 pruebas
 composer.phar
+
+# Material audiovisual de documentación
+docs/media/
