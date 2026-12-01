@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_USER=academia_user
+      - DB_PASSWORD=${DB_PASSWORD:?Define DB_PASSWORD en el entorno}
+      - DB_NAME=academia
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD en el entorno}
+      MYSQL_USER: academia_user
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el entorno}
+      MYSQL_DATABASE: academia
+    volumes:
+      - db_data_84:/var/lib/mysql
+      - ./almamater.sql:/docker-entrypoint-initdb.d/01-almamater.sql
+      - ./database_schema_updates.sql:/docker-entrypoint-initdb.d/02-schema-updates.sql
+      - ./database_priority_medium_updates.sql:/docker-entrypoint-initdb.d/03-priority-medium.sql
+      - ./database_advanced_updates.sql:/docker-entrypoint-initdb.d/04-advanced.sql
+      - ./database_review_fixes.sql:/docker-entrypoint-initdb.d/05-review-fixes.sql
+
+volumes:
+  db_data_84:

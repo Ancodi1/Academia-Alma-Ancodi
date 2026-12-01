@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application image
+        run: docker build -t academia-ci .
+      - name: PHP syntax
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp --mount type=bind,src="$PWD",dst=/work,readonly -w /work academia-ci \
+            sh -c 'find . -path ./vendor -prune -o -name "*.php" -type f -exec sh -c "for f do php -l \"\$f\" || exit 1; done" sh {} +'
+      - name: Security function tests
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp --mount type=bind,src="$PWD",dst=/work,readonly -w /work academia-ci \
+            php -d session.save_path=/tmp pruebas/seguridad.php
+      - name: Validate Composer metadata and audit locked dependencies
+        run: |
+          docker run --rm --mount type=bind,src="$PWD",dst=/work,readonly -w /work academia-ci composer validate --no-check-publish
+          docker run --rm --mount type=bind,src="$PWD",dst=/work,readonly -w /work academia-ci composer audit --locked --no-interaction
+      - name: Functional HTTP and HTTPS tests with MySQL 8.4
+        run: TEST_IMAGE=academia-ci ./pruebas/funcionales.sh

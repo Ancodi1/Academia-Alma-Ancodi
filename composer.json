@@ -1,0 +1,35 @@
+{
+    "name": "academia/alma-mater",
+    "description": "Sistema de gestión académica completo desarrollado en PHP con MySQL",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "phpmailer/phpmailer": "^6.5"
+    },
+    "require-dev": {},
+    "scripts": {
+        "test": "php pruebas/seguridad.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "keywords": [
+        "academia",
+        "gestion",
+        "alumnos",
+        "examenes",
+        "asignaturas",
+        "php",
+        "mysql",
+        "educacion"
+    ],
+    "homepage": "https://github.com/Ancodi1/Academia-Alma-Matter-Ancodi",
+    "support": {
+        "issues": "https://github.com/Ancodi1/Academia-Alma-Matter-Ancodi/issues",
+        "source": "https://github.com/Ancodi1/Academia-Alma-Matter-Ancodi"
+    }
+}

@@ -1,0 +1,8 @@
+Options -Indexes
+RedirectMatch 404 "(^|/)\."
+<FilesMatch "(?i)(^\.|\.(sql|md|txt|log|lock|json|ya?ml|ini|bak|dist)$|^config.*\.php$|Controller\.php$)">
+    Require all denied
+</FilesMatch>
+<Files "manifest.json">
+    Require all granted
+</Files>
